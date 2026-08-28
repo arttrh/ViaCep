@@ -74,18 +74,21 @@ public class Endereco {
 
     @Override
     public String toString() {
-        return "Endereco{" +
-                "\ncep='" + cep + '\'' +
-                "\n, logradouro ='" + logradouro + '\'' +
-                "\n, numero ='" + numero + '\'' +
-                "\n, complemento ='" + complemento + '\'' +
-                "\n, unidade ='" + unidade + '\'' +
-                "\n, bairro ='" + bairro + '\'' +
-                "\n, localidade ='" + localidade + '\'' +
-                "\n, uf ='" + uf + '\'' +
-                "\n, estado ='" + estado + '\'' +
-                "\n, regiao ='" + regiao + '\'' +
-                "\n }";
+        StringBuilder sb = new StringBuilder();
+        sb.append("CEP.........: ").append(ouTraco(cep)).append('\n');
+        sb.append("Logradouro..: ").append(ouTraco(logradouro)).append('\n');
+        sb.append("Complemento.: ").append(ouTraco(complemento)).append('\n');
+        sb.append("Unidade.....: ").append(ouTraco(unidade)).append('\n');
+        sb.append("Bairro......: ").append(ouTraco(bairro)).append('\n');
+        sb.append("Cidade......: ").append(ouTraco(localidade)).append('\n');
+        sb.append("Estado......: ").append(ouTraco(estado)).append(" (").append(ouTraco(uf)).append(")\n");
+        sb.append("Regiao......: ").append(ouTraco(regiao)).append('\n');
+        sb.append("DDD.........: ").append(ouTraco(dd)).append('\n');
+        sb.append("IBGE........: ").append(ouTraco(ibge));
+        return sb.toString();
+    }
+
+    private static String ouTraco(String valor) {
+        return (valor == null || valor.isBlank()) ? "-" : valor;
     }
 }
-
